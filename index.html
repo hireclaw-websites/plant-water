@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantWater - Plant Care Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <h1>PlantWater</h1>
+            </div>
+            <p class="tagline">Never forget to water your plants again</p>
+        </header>
+
+        <main>
+            <!-- Add Plant Section -->
+            <section class="add-plant-section">
+                <h2>Add New Plant</h2>
+                <form id="plant-form" class="plant-form">
+                    <div class="form-group">
+                        <label for="plant-name">Plant Name</label>
+                        <input type="text" id="plant-name" placeholder="e.g., Monstera, Snake Plant" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="water-frequency">Water Every (days)</label>
+                            <input type="number" id="water-frequency" min="1" max="90" value="7" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="plant-type">Plant Type</label>
+                            <select id="plant-type">
+                                <option value="indoor">🪴 Indoor</option>
+                                <option value="outdoor">🌳 Outdoor</option>
+                                <option value="succulent">🌵 Succulent</option>
+                                <option value="flower">🌸 Flower</option>
+                                <option value="herb">🌿 Herb</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>+</span> Add Plant
+                    </button>
+                </form>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-icon">🌱</span>
+                    <span class="stat-value" id="total-plants">0</span>
+                    <span class="stat-label">Plants</span>
+                </div>
+                <div class="stat-card urgent">
+                    <span class="stat-icon">💧</span>
+                    <span class="stat-value" id="needs-water">0</span>
+                    <span class="stat-label">Need Water</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-value" id="watered-today">0</span>
+                    <span class="stat-label">Watered Today</span>
+                </div>
+            </section>
+
+            <!-- Plant List -->
+            <section class="plants-section">
+                <div class="section-header">
+                    <h2>My Plants</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="needs-water">Needs Water</button>
+                        <button class="filter-btn" data-filter="recently-watered">Recently Watered</button>
+                    </div>
+                </div>
+                <div id="plant-list" class="plant-list">
+                    <!-- Plants will be rendered here -->
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <span class="empty-icon">🌱</span>
+                    <p>No plants yet! Add your first plant above.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>🌿 PlantWater - Keep your plants happy and hydrated</p>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
